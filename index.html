@@ -22,6 +22,8 @@
   --mark-bg: #111318;
   --mark-ink: #ffffff;
   --frame-bg: rgba(255, 255, 255, 0.72);
+  --page-bg: #f5f7fb;
+  --page-shadow: rgba(15, 23, 42, 0.18);
   --bg-base: #f3f5f9;
   --bg-wash:
     radial-gradient(circle at 12% 15%, rgba(214, 226, 250, 0.84) 0%, transparent 48%),
@@ -43,6 +45,8 @@
   --mark-bg: #ffffff;
   --mark-ink: #0f1013;
   --frame-bg: rgba(255, 255, 255, 0.04);
+  --page-bg: #12141a;
+  --page-shadow: rgba(0, 0, 0, 0.55);
   --bg-base: #0e0f12;
   --bg-wash:
     radial-gradient(circle at 65% 28%, rgba(72, 48, 42, 0.34) 0%, transparent 52%),
@@ -203,57 +207,140 @@ a {
   color: var(--ink);
 }
 
-/* Paper Stage & Smooth Page-Opening Animation */
+/* Paper Stage & Realistic Book Page-Turn Animation */
 .stage {
   flex: 1;
-  perspective: 1400px;
   display: flex;
   flex-direction: column;
-  padding: 32px 0 0;
+  padding: 28px 0 0;
+}
+
+.book-deck {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-items: center;
+  perspective: 1800px;
+  overflow-x: clip;
 }
 
 .sheet {
   display: none;
-  margin: auto 0;
+  grid-area: 1 / 1;
+  width: 100%;
   transform-style: preserve-3d;
   backface-visibility: hidden;
+  will-change: transform, opacity;
 }
 
 .sheet.active {
   display: block;
-  animation: paperNext 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  position: relative;
+  z-index: 1;
+}
+
+/* Turning forward: current page peels away to the left, revealing next page underneath */
+.sheet.turn-out-next {
+  display: block;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--page-bg);
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin: -8px -16px;
   transform-origin: left center;
+  animation: bookTurnOut 0.56s cubic-bezier(0.32, 0.72, 0.22, 1) forwards;
 }
 
-.sheet.active.from-prev {
-  animation-name: paperPrev;
-  transform-origin: right center;
+.sheet.turn-in-next {
+  display: block;
+  position: relative;
+  z-index: 1;
+  animation: bookRevealUnder 0.56s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
 }
 
-@keyframes paperNext {
+/* Turning backward: previous page flips back over from the left spine */
+.sheet.turn-in-prev {
+  display: block;
+  position: relative;
+  z-index: 3;
+  background: var(--page-bg);
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin: -8px -16px;
+  transform-origin: left center;
+  animation: bookTurnBackIn 0.56s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+}
+
+.sheet.turn-out-prev {
+  display: block;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  animation: bookFadeUnder 0.56s ease forwards;
+}
+
+@keyframes bookTurnOut {
   0% {
+    opacity: 1;
+    transform: rotateY(0deg) translateZ(0);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  45% {
+    opacity: 0.96;
+    transform: rotateY(-46deg) translateZ(10px);
+    box-shadow: 24px 0 44px -10px var(--page-shadow);
+  }
+  100% {
     opacity: 0;
-    transform: rotateY(-12deg) translateX(22px) scale(0.985);
+    transform: rotateY(-96deg) translateZ(0);
+    box-shadow: 36px 0 60px -12px rgba(0, 0, 0, 0);
+  }
+}
+
+@keyframes bookRevealUnder {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.982);
   }
   100% {
     opacity: 1;
-    transform: rotateY(0deg) translateX(0) scale(1);
+    transform: scale(1);
   }
 }
 
-@keyframes paperPrev {
+@keyframes bookTurnBackIn {
   0% {
     opacity: 0;
-    transform: rotateY(12deg) translateX(-22px) scale(0.985);
+    transform: rotateY(-92deg) translateZ(0);
+    box-shadow: 32px 0 54px -12px rgba(0, 0, 0, 0);
+  }
+  45% {
+    opacity: 0.96;
+    transform: rotateY(-38deg) translateZ(10px);
+    box-shadow: 22px 0 42px -10px var(--page-shadow);
   }
   100% {
     opacity: 1;
-    transform: rotateY(0deg) translateX(0) scale(1);
+    transform: rotateY(0deg) translateZ(0);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@keyframes bookFadeUnder {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(0.985);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet.active, .sheet.active.from-prev { animation: none; }
+  .sheet.turn-out-next, .sheet.turn-in-next, .sheet.turn-in-prev, .sheet.turn-out-prev { animation: none; }
 }
 
 /* Hero Sheet */
@@ -785,7 +872,7 @@ footer a:hover { text-decoration: underline; }
   body { background: #fff !important; color: #111 !important; font-size: 12px; display: block; }
   body::before, .topbar, .hero-actions, .pager, .no-print, .lightbox { display: none !important; }
   .wrap { max-width: none; padding: 0; min-height: auto; display: block; }
-  .stage { display: block; padding: 0; perspective: none; }
+  .stage, .book-deck { display: block; padding: 0; perspective: none; overflow: visible; }
   .sheet { display: block !important; animation: none !important; padding: 18px 0; border-top: 1px solid #ddd; }
   .sheet:first-child { border-top: 0; padding-top: 0; }
   .exp-row { grid-template-columns: 150px 1fr; gap: 16px; break-inside: avoid; }
@@ -818,6 +905,7 @@ footer a:hover { text-decoration: underline; }
   </header>
 
   <main class="stage">
+    <div class="book-deck">
     <!-- Sheet 1: Profil -->
     <section id="profil" class="sheet active">
       <div class="hero-grid">
@@ -1109,6 +1197,7 @@ footer a:hover { text-decoration: underline; }
         </div>
       </div>
     </section>
+    </div>
 
     <nav class="pager no-print" aria-label="Navigasi lembar">
       <button class="pager-btn hidden" type="button" id="prev-sheet">← Profil</button>
@@ -1190,24 +1279,62 @@ footer a:hover { text-decoration: underline; }
     }
   };
 
-  const goTo = (idx, updateHash = true) => {
+  let animTimer = null;
+
+  const clearAnimClasses = el => {
+    el.classList.remove('turn-out-next', 'turn-in-next', 'turn-in-prev', 'turn-out-prev');
+  };
+
+  const goTo = (idx, updateHash = true, instant = false) => {
     if (idx < 0 || idx >= order.length || idx === activeIdx) return;
-    const dir = idx < activeIdx ? 'from-prev' : '';
-    sheets[activeIdx].classList.remove('active', 'from-prev');
-    tabBtns[activeIdx].classList.remove('active');
 
+    if (animTimer) {
+      clearTimeout(animTimer);
+      animTimer = null;
+      sheets.forEach(s => clearAnimClasses(s));
+    }
+
+    const fromIdx = activeIdx;
+    const outSheet = sheets[fromIdx];
+    const inSheet = sheets[idx];
+    const forward = idx > fromIdx;
+
+    tabBtns[fromIdx].classList.remove('active');
+    tabBtns[idx].classList.add('active');
     activeIdx = idx;
-    const nextSheet = sheets[activeIdx];
-    nextSheet.classList.remove('from-prev');
-    if (dir) nextSheet.classList.add(dir);
-    // Force reflow so animation replays cleanly
-    void nextSheet.offsetWidth;
-    nextSheet.classList.add('active');
-    tabBtns[activeIdx].classList.add('active');
-
     updatePager();
     if (updateHash) history.replaceState(null, '', '#' + order[activeIdx]);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (instant || reduceMotion) {
+      sheets.forEach((s, i) => {
+        clearAnimClasses(s);
+        s.classList.toggle('active', i === activeIdx);
+      });
+      return;
+    }
+
+    sheets.forEach(s => {
+      clearAnimClasses(s);
+      s.classList.remove('active');
+    });
+
+    if (forward) {
+      outSheet.classList.add('turn-out-next');
+      inSheet.classList.add('turn-in-next');
+    } else {
+      outSheet.classList.add('turn-out-prev');
+      inSheet.classList.add('turn-in-prev');
+    }
+
+    animTimer = setTimeout(() => {
+      clearAnimClasses(outSheet);
+      clearAnimClasses(inSheet);
+      inSheet.classList.add('active');
+      animTimer = null;
+    }, 570);
+
+    if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   tabBtns.forEach((btn, i) => btn.addEventListener('click', () => goTo(i)));
@@ -1221,7 +1348,7 @@ footer a:hover { text-decoration: underline; }
   // Deep link hash support
   const initHash = location.hash.replace('#', '');
   const hashIdx = order.indexOf(initHash);
-  if (hashIdx > 0) goTo(hashIdx, false);
+  if (hashIdx > 0) goTo(hashIdx, false, true);
   else updatePager();
 
   // Keyboard arrow navigation
