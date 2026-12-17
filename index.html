@@ -519,6 +519,24 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+.cert-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cert-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.cert-link:hover {
+  text-decoration: underline;
+}
+
 /* Skills 3-Column Open */
 .cols-3 {
   display: grid;
@@ -897,28 +915,71 @@ footer a:hover { text-decoration: underline; }
 
       <div class="cert-list">
         <div class="cert-row">
-          <div><strong>Pemrogram Objek</strong><span class="cert-issuer">— Badan Nasional Sertifikasi Profesi (BNSP)</span></div>
-          <span class="cert-date">Nov 2024 – Nov 2027</span>
+          <div><strong data-i18n="c1_t">Pemrogram Objek (Sertifikat Kompetensi)</strong><span class="cert-issuer">— Badan Nasional Sertifikasi Profesi (BNSP) / LSP UNISKA</span></div>
+          <div class="cert-right">
+            <span class="cert-date">Nov 2024 – Nov 2027</span>
+            <a class="cert-link" href="sertifikat/bnsp-pemrogram-objek-2024.pdf" target="_blank" rel="noopener" data-i18n="view_pdf">Lihat PDF ↗</a>
+          </div>
+        </div>
+        <div class="cert-row">
+          <div><strong data-i18n="c2_t">Praktek Kerja Lapangan (Nilai Akhir 95 / Sangat Baik)</strong><span class="cert-issuer">— Dinas PUPR Kota Banjarmasin</span></div>
+          <div class="cert-right">
+            <span class="cert-date">Sep – Nov 2023</span>
+            <a class="cert-link" href="sertifikat/pupr-banjarmasin-pkl-2023.pdf" target="_blank" rel="noopener" data-i18n="view_pdf">Lihat PDF ↗</a>
+          </div>
         </div>
         <div class="cert-row">
           <div><strong>Cloud Practitioner Essentials (Belajar Dasar AWS Cloud)</strong><span class="cert-issuer">— Dicoding</span></div>
-          <span class="cert-date">Apr 2023</span>
+          <div class="cert-right">
+            <span class="cert-date">Apr 2023</span>
+            <a class="cert-link" href="https://www.dicoding.com/certificates/07Z641YGYPQR" target="_blank" rel="noopener" data-i18n="verify_cert">Verifikasi ↗</a>
+            <a class="cert-link" href="sertifikat/dicoding-aws-cloud.pdf" target="_blank" rel="noopener" data-i18n="view_pdf">Lihat PDF ↗</a>
+          </div>
         </div>
         <div class="cert-row">
           <div><strong>Belajar Dasar Pemrograman Web</strong><span class="cert-issuer">— Dicoding</span></div>
-          <span class="cert-date">Apr 2023</span>
-        </div>
-        <div class="cert-row">
-          <div><strong>Belajar Dasar Pemrograman JavaScript</strong><span class="cert-issuer">— Dicoding</span></div>
-          <span class="cert-date">Mar 2023</span>
+          <div class="cert-right">
+            <span class="cert-date">Apr 2023</span>
+            <a class="cert-link" href="https://www.dicoding.com/certificates/MRZMYM14RZYQ" target="_blank" rel="noopener" data-i18n="verify_cert">Verifikasi ↗</a>
+            <a class="cert-link" href="sertifikat/dicoding-pemrograman-web.pdf" target="_blank" rel="noopener" data-i18n="view_pdf">Lihat PDF ↗</a>
+          </div>
         </div>
         <div class="cert-row">
           <div><strong>Belajar Membuat Front-End Web untuk Pemula</strong><span class="cert-issuer">— Dicoding</span></div>
-          <span class="cert-date">Mar 2023</span>
+          <div class="cert-right">
+            <span class="cert-date">Mar 2023</span>
+            <a class="cert-link" href="https://www.dicoding.com/certificates/EYX4J3L2OZDL" target="_blank" rel="noopener" data-i18n="verify_cert">Verifikasi ↗</a>
+            <a class="cert-link" href="sertifikat/dicoding-frontend-pemula.pdf" target="_blank" rel="noopener" data-i18n="view_pdf">Lihat PDF ↗</a>
+          </div>
         </div>
         <div class="cert-row">
-          <div><strong>Pelatihan Komputer Basic</strong><span class="cert-issuer">— Satui Community Center</span></div>
-          <span class="cert-date" data-i18n="cert6_date">Sep – Des 2020</span>
+          <div><strong>Belajar Dasar Pemrograman JavaScript</strong><span class="cert-issuer">— Dicoding</span></div>
+          <div class="cert-right">
+            <span class="cert-date">Mar 2023</span>
+            <a class="cert-link" href="https://www.dicoding.com/certificates/QLZ9VM522X5D" target="_blank" rel="noopener" data-i18n="verify_cert">Verifikasi ↗</a>
+            <a class="cert-link" href="sertifikat/dicoding-javascript.pdf" target="_blank" rel="noopener" data-i18n="view_pdf">Lihat PDF ↗</a>
+          </div>
+        </div>
+        <div class="cert-row">
+          <div><strong data-i18n="c7_t">Pelatihan Komputer Basic (Word &amp; Excel — Nilai A)</strong><span class="cert-issuer">— PT Arutmin Indonesia / Satui Community Center</span></div>
+          <div class="cert-right">
+            <span class="cert-date" data-i18n="cert6_date">Sep – Des 2020</span>
+            <a class="cert-link" href="sertifikat/satui-komputer-basic-2020.pdf" target="_blank" rel="noopener" data-i18n="view_pdf">Lihat PDF ↗</a>
+          </div>
+        </div>
+        <div class="cert-row">
+          <div><strong data-i18n="c8_t">Uji Kompetensi Keahlian — Teknik Komputer Jaringan (Rata-rata 91)</strong><span class="cert-issuer">— SMK Negeri 1 Satui &amp; PT United Tractors Tbk</span></div>
+          <div class="cert-right">
+            <span class="cert-date" data-i18n="c8_date">Mei 2019</span>
+            <a class="cert-link" href="sertifikat/smkn1-united-tractors-tkj-2019.pdf" target="_blank" rel="noopener" data-i18n="view_pdf">Lihat PDF ↗</a>
+          </div>
+        </div>
+        <div class="cert-row">
+          <div><strong data-i18n="c9_t">Pendidikan Sistem Ganda (PSG) — Administrasi &amp; Pelayanan Pelanggan</strong><span class="cert-issuer">— PT PLN (Persero) Rayon Satui</span></div>
+          <div class="cert-right">
+            <span class="cert-date" data-i18n="c9_date">Sep – Des 2017</span>
+            <a class="cert-link" href="sertifikat/pln-satui-psg-2017.pdf" target="_blank" rel="noopener" data-i18n="view_pdf">Lihat PDF ↗</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1115,7 +1176,13 @@ footer a:hover { text-decoration: underline; }
       proj1_p: 'Aplikasi web untuk pengelolaan dan pemetaan data kerusakan jalan dan jembatan, dilengkapi fasilitas pengaduan masyarakat.',
       proj2_h: 'Aplikasi Penjualan Sparepart Tronton',
       proj2_p: 'Aplikasi penjualan online dengan perhitungan ongkos kirim melalui RajaOngkir API dan pembayaran melalui Midtrans.',
-      sec_cert: 'Sertifikasi & Pelatihan', sec_cert_sub: 'Kompetensi tersertifikasi', cert6_date: 'Sep – Des 2020',
+      sec_cert: 'Sertifikasi & Pelatihan', sec_cert_sub: 'Kompetensi tersertifikasi',
+      view_pdf: 'Lihat PDF ↗', verify_cert: 'Verifikasi ↗',
+      c1_t: 'Pemrogram Objek (Sertifikat Kompetensi)',
+      c2_t: 'Praktek Kerja Lapangan (Nilai Akhir 95 / Sangat Baik)',
+      c7_t: 'Pelatihan Komputer Basic (Word & Excel — Nilai A)', cert6_date: 'Sep – Des 2020',
+      c8_t: 'Uji Kompetensi Keahlian — Teknik Komputer Jaringan (Rata-rata 91)', c8_date: 'Mei 2019',
+      c9_t: 'Pendidikan Sistem Ganda (PSG) — Administrasi & Pelayanan Pelanggan', c9_date: 'Sep – Des 2017',
       sec_skill: 'Keahlian', sec_skill_sub: 'Sistem informasi, administrasi & web',
       sk1_h: 'Sistem Informasi', sk2_h: 'Administrasi & Keuangan',
       sk2_1: 'Pencatatan & rekapitulasi transaksi', sk2_2: 'Verifikasi & validasi data'
@@ -1167,7 +1234,13 @@ footer a:hover { text-decoration: underline; }
       proj1_p: 'Web application for managing and mapping road and bridge damage data, complete with public reporting features.',
       proj2_h: 'Web-Based Tronton Spareparts E-Commerce',
       proj2_p: 'Online spareparts store featuring automated shipping calculation via RajaOngkir API and online payments via Midtrans.',
-      sec_cert: 'Certifications & Training', sec_cert_sub: 'Verified credentials', cert6_date: 'Sep – Dec 2020',
+      sec_cert: 'Certifications & Training', sec_cert_sub: 'Verified credentials',
+      view_pdf: 'View PDF ↗', verify_cert: 'Verify ↗',
+      c1_t: 'Object Programmer (Certificate of Competence)',
+      c2_t: 'Field Work Internship (Final Score 95 / Excellent)',
+      c7_t: 'Basic Computer Training (Word & Excel — Grade A)', cert6_date: 'Sep – Dec 2020',
+      c8_t: 'Vocational Competency Exam — Computer & Network Engineering (Avg. 91)', c8_date: 'May 2019',
+      c9_t: 'Dual System Internship (PSG) — Administration & Customer Service', c9_date: 'Sep – Dec 2017',
       sec_skill: 'Skills', sec_skill_sub: 'Information systems, administration & web',
       sk1_h: 'Information Systems', sk2_h: 'Administration & Finance',
       sk2_1: 'Transaction recording & recapitulation', sk2_2: 'Data verification & validation'
