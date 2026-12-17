@@ -209,12 +209,12 @@ a {
   perspective: 1400px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 36px 0 24px;
+  padding: 32px 0 0;
 }
 
 .sheet {
   display: none;
+  margin: auto 0;
   transform-style: preserve-3d;
   backface-visibility: hidden;
 }
@@ -608,11 +608,11 @@ a {
 
 /* Sheet Pager */
 .pager {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 12px;
-  padding: 20px 0;
+  gap: 16px;
+  padding: 20px 0 24px;
   border-top: 1px solid var(--rule);
   margin-top: 28px;
 }
@@ -620,25 +620,65 @@ a {
 .pager-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: none;
-  border: 0;
-  padding: 6px 0;
-  font: 600 0.88rem/1 inherit;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  font: 600 0.85rem/1 inherit;
   color: var(--ink);
   cursor: pointer;
-  transition: color 0.15s ease;
+  width: fit-content;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
-.pager-btn:hover { color: var(--accent); }
-.pager-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
-  color: var(--muted);
+.pager-btn:hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--ink);
+}
+
+#prev-sheet { justify-self: start; }
+#next-sheet { justify-self: end; }
+
+.pager-btn.hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pager-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pager-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pager-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn-border);
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.pager-dots button:hover {
+  background: var(--muted);
+}
+
+.pager-dots button.active {
+  width: 22px;
+  background: var(--accent);
 }
 
 .pager-num {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--subtle);
   font-variant-numeric: tabular-nums;
 }
@@ -731,6 +771,12 @@ footer a:hover { text-decoration: underline; }
   .lightbox { padding: 12px; }
   .lightbox-cap { flex-direction: column; align-items: flex-start; }
   .lightbox-cap .btn { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 560px) {
+  .pager { gap: 10px; }
+  .pager-btn { padding: 8px 11px; font-size: 0.8rem; }
+  .pager-num { display: none; }
 }
 
 @media print {
@@ -1065,8 +1111,11 @@ footer a:hover { text-decoration: underline; }
     </section>
 
     <nav class="pager no-print" aria-label="Navigasi lembar">
-      <button class="pager-btn" type="button" id="prev-sheet" disabled>←</button>
-      <span class="pager-num" id="sheet-counter">1 / 6</span>
+      <button class="pager-btn hidden" type="button" id="prev-sheet">← Profil</button>
+      <div class="pager-center">
+        <div class="pager-dots" id="pager-dots" aria-label="Pilih lembar"></div>
+        <span class="pager-num" id="sheet-counter">1 / 6</span>
+      </div>
       <button class="pager-btn" type="button" id="next-sheet">Fokus →</button>
     </nav>
   </main>
@@ -1103,6 +1152,7 @@ footer a:hover { text-decoration: underline; }
   const prevBtn = document.getElementById('prev-sheet');
   const nextBtn = document.getElementById('next-sheet');
   const counter = document.getElementById('sheet-counter');
+  const dotsWrap = document.getElementById('pager-dots');
   let activeIdx = 0;
 
   const getTabLabel = id => {
@@ -1110,21 +1160,33 @@ footer a:hover { text-decoration: underline; }
     return btn ? btn.textContent : id;
   };
 
+  const dots = order.map((id, i) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('aria-label', getTabLabel(id));
+    if (i === 0) d.classList.add('active');
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+    return d;
+  });
+
   const updatePager = () => {
     counter.textContent = (activeIdx + 1) + ' / ' + order.length;
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === activeIdx);
+      d.setAttribute('aria-label', getTabLabel(order[i]));
+    });
     if (activeIdx > 0) {
-      prevBtn.disabled = false;
+      prevBtn.classList.remove('hidden');
       prevBtn.textContent = '← ' + getTabLabel(order[activeIdx - 1]);
     } else {
-      prevBtn.disabled = true;
-      prevBtn.textContent = '←';
+      prevBtn.classList.add('hidden');
     }
     if (activeIdx < order.length - 1) {
-      nextBtn.disabled = false;
+      nextBtn.classList.remove('hidden');
       nextBtn.textContent = getTabLabel(order[activeIdx + 1]) + ' →';
     } else {
-      nextBtn.disabled = true;
-      nextBtn.textContent = '→';
+      nextBtn.classList.add('hidden');
     }
   };
 
