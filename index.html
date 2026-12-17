@@ -487,11 +487,10 @@ a {
 }
 
 .cert-row {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 20px;
   padding: 14px 0;
   border-top: 1px solid var(--rule);
 }
@@ -523,7 +522,8 @@ a {
   display: flex;
   align-items: center;
   gap: 14px;
-  flex-wrap: wrap;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .cert-link {
@@ -683,6 +683,7 @@ footer a:hover { text-decoration: underline; }
   .section { padding: 42px 0; }
   .sec-header { margin-bottom: 24px; gap: 6px; }
   .exp-row { gap: 6px; padding: 20px 0; }
+  .cert-row { grid-template-columns: 1fr; gap: 6px; }
   .gal { margin-top: 28px; gap: 20px; }
   .scroll-cue { margin-top: 28px; }
   footer { flex-direction: column; align-items: flex-start; gap: 8px; padding: 28px 0 36px; }
@@ -968,7 +969,7 @@ footer a:hover { text-decoration: underline; }
           </div>
         </div>
         <div class="cert-row">
-          <div><strong data-i18n="c8_t">Uji Kompetensi Keahlian — Teknik Komputer Jaringan (Rata-rata 91)</strong><span class="cert-issuer">— SMK Negeri 1 Satui &amp; PT United Tractors Tbk</span></div>
+          <div><strong data-i18n="c8_t">Uji Kompetensi Teknik Komputer Jaringan (Rata-rata 91)</strong><span class="cert-issuer">— SMKN 1 Satui &amp; PT United Tractors Tbk</span></div>
           <div class="cert-right">
             <span class="cert-date" data-i18n="c8_date">Mei 2019</span>
             <a class="cert-link" href="sertifikat/smkn1-united-tractors-tkj-2019.pdf" target="_blank" rel="noopener" data-i18n="view_pdf">Lihat PDF ↗</a>
@@ -1181,7 +1182,7 @@ footer a:hover { text-decoration: underline; }
       c1_t: 'Pemrogram Objek (Sertifikat Kompetensi)',
       c2_t: 'Praktek Kerja Lapangan (Nilai Akhir 95 / Sangat Baik)',
       c7_t: 'Pelatihan Komputer Basic (Word & Excel — Nilai A)', cert6_date: 'Sep – Des 2020',
-      c8_t: 'Uji Kompetensi Keahlian — Teknik Komputer Jaringan (Rata-rata 91)', c8_date: 'Mei 2019',
+      c8_t: 'Uji Kompetensi Teknik Komputer Jaringan (Rata-rata 91)', c8_date: 'Mei 2019',
       c9_t: 'Pendidikan Sistem Ganda (PSG) — Administrasi & Pelayanan Pelanggan', c9_date: 'Sep – Des 2017',
       sec_skill: 'Keahlian', sec_skill_sub: 'Sistem informasi, administrasi & web',
       sk1_h: 'Sistem Informasi', sk2_h: 'Administrasi & Keuangan',
@@ -1239,7 +1240,7 @@ footer a:hover { text-decoration: underline; }
       c1_t: 'Object Programmer (Certificate of Competence)',
       c2_t: 'Field Work Internship (Final Score 95 / Excellent)',
       c7_t: 'Basic Computer Training (Word & Excel — Grade A)', cert6_date: 'Sep – Dec 2020',
-      c8_t: 'Vocational Competency Exam — Computer & Network Engineering (Avg. 91)', c8_date: 'May 2019',
+      c8_t: 'Computer & Network Engineering Competency Exam (Avg. 91)', c8_date: 'May 2019',
       c9_t: 'Dual System Internship (PSG) — Administration & Customer Service', c9_date: 'Sep – Dec 2017',
       sec_skill: 'Skills', sec_skill_sub: 'Information systems, administration & web',
       sk1_h: 'Information Systems', sk2_h: 'Administration & Finance',
