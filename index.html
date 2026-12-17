@@ -95,6 +95,7 @@ a {
 
 /* Top Bar (Pekka-style minimal monogram + nav + theme toggle) */
 .topbar {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -564,10 +565,28 @@ footer a:hover {
 
 @media (max-width: 820px) {
   .wrap { padding: 0 20px; }
-  .hero { min-height: auto; padding: 28px 0 48px; }
+  .topbar { flex-wrap: wrap; gap: 14px; padding: 18px 0 16px; }
+  .nav-left { width: 100%; justify-content: space-between; gap: 12px; }
+  .nav { width: 100%; order: 3; gap: 16px; padding-top: 12px; border-top: 1px solid var(--rule); overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+  .nav a { white-space: nowrap; padding: 4px 0; font-size: 0.9rem; }
+  .nav-right { position: absolute; right: 0; top: 18px; }
+  .hero { min-height: auto; padding: 20px 0 40px; }
   .hero-grid, .cols-2, .cols-3, .gal, .exp-row { grid-template-columns: 1fr; gap: 28px; }
-  .exp-row { gap: 8px; }
-  .scroll-cue { margin-top: 36px; }
+  .hero-meta { order: -1; gap: 14px; }
+  .hero-main h1 { font-size: 2.1rem; margin-bottom: 14px; }
+  .hero-bio { font-size: 0.96rem; margin-bottom: 22px; }
+  .hero-actions { gap: 8px; }
+  .btn { min-height: 44px; padding: 10px 16px; }
+  .section { padding: 42px 0; }
+  .sec-header { margin-bottom: 24px; gap: 6px; }
+  .exp-row { gap: 6px; padding: 20px 0; }
+  .gal { margin-top: 28px; gap: 20px; }
+  .scroll-cue { margin-top: 28px; }
+  footer { flex-direction: column; align-items: flex-start; gap: 8px; padding: 28px 0 36px; }
+  footer span { word-break: break-word; }
+  .lightbox { padding: 12px; }
+  .lightbox-cap { flex-direction: column; align-items: flex-start; }
+  .lightbox-cap .btn { width: 100%; justify-content: center; }
 }
 
 @media print {
