@@ -737,8 +737,7 @@ footer a:hover { text-decoration: underline; }
           <div class="hero-actions">
             <a class="btn accent" href="https://wa.me/6282154002986" target="_blank" rel="noopener">WhatsApp</a>
             <a class="btn" href="CV-Yoga-Setiawan.pdf" download="CV-Yoga-Setiawan.pdf" data-i18n="btn_download_cv">Unduh CV</a>
-            <a class="btn" href="mailto:yogasetiawan1499@gmail.com" data-i18n="btn_email">Email</a>
-            <button class="btn no-print" type="button" id="copy-email" data-i18n="btn_copy">Salin Email</button>
+            <a class="btn" href="mailto:yogasetiawan1499@gmail.com" id="email-btn" data-i18n="btn_email">Email</a>
             <a class="btn" href="https://www.linkedin.com/in/yogasetiiawan" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
@@ -1079,17 +1078,17 @@ footer a:hover { text-decoration: underline; }
   lb.addEventListener('click', e => { if (e.target === lb) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
-  // Copy email
-  const copyBtn = document.getElementById('copy-email');
+  // Email button: opens mailto AND copies email to clipboard
+  const emailBtn = document.getElementById('email-btn');
   let currentLang = 'id';
-  if (copyBtn && navigator.clipboard) {
-    copyBtn.addEventListener('click', () => {
+  if (emailBtn && navigator.clipboard) {
+    emailBtn.addEventListener('click', () => {
       navigator.clipboard.writeText('yogasetiawan1499@gmail.com').then(() => {
-        copyBtn.textContent = currentLang === 'en' ? 'Copied' : 'Tersalin';
+        emailBtn.textContent = currentLang === 'en' ? 'Email Copied' : 'Email Tersalin';
         setTimeout(() => {
-          copyBtn.textContent = currentLang === 'en' ? 'Copy Email' : 'Salin Email';
+          emailBtn.textContent = 'Email';
         }, 2000);
-      });
+      }).catch(() => {});
     });
   }
 
