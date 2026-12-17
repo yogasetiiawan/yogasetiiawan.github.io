@@ -163,6 +163,17 @@ a {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
+.icon-btn.square {
+  width: 34px;
+  padding: 0;
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
 .icon-btn:hover {
   background: var(--btn-bg-hover);
   color: var(--ink);
@@ -614,7 +625,11 @@ footer a:hover {
     </div>
     <div class="nav-right no-print">
       <button class="icon-btn" type="button" onclick="window.print()">PDF</button>
-      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Ganti tema">Mode Gelap</button>
+      <button class="icon-btn square" type="button" id="theme-toggle" aria-label="Ganti tema gelap atau terang" title="Ganti tema">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -883,14 +898,27 @@ footer a:hover {
     });
   }
 
-  // Light / Dark theme toggle
+  // Light / Dark theme toggle (icon-only + localStorage persistence)
   const toggle = document.getElementById('theme-toggle');
+  const icon = document.getElementById('theme-icon');
   const root = document.documentElement;
+  const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  const sunSvg = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+
+  const applyTheme = mode => {
+    root.setAttribute('data-theme', mode);
+    if (icon) icon.innerHTML = mode === 'dark' ? sunSvg : moonSvg;
+    if (toggle) toggle.title = mode === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+  };
+
+  const saved = localStorage.getItem('ys-theme');
+  if (saved === 'dark' || saved === 'light') applyTheme(saved);
+
   if (toggle) {
     toggle.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      toggle.textContent = next === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+      applyTheme(next);
+      try { localStorage.setItem('ys-theme', next); } catch (_) {}
     });
   }
 })();
